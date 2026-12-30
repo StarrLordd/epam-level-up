@@ -23,8 +23,10 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - name: Build and test both modules
-        run: mvn -U clean install
+      - name: Run tests for both modules
+        run: mvn -U clean test
+      - name: Build and install both modules
+        run: mvn install -DskipTests
       - name: Build Orders image
         run: docker build -t "$IMAGE_NAME:$GITHUB_SHA" ./orders
       - name: Export Docker image
